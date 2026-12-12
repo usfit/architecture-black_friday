@@ -5,7 +5,16 @@
 ```
 docker compose up -d --build
 ```
-## Инициализация конфигурационного сервера
+
+## Автоматическия инициализация при помощи скрипта
+
+```
+bash ./init-sharding.sh
+```
+
+## Ручная инициализация
+
+### Инициализация конфигурационного сервера
 
 ```
 docker compose exec -it configSrv mongosh --port 27017
@@ -20,7 +29,7 @@ rs.initiate({
 ```
 exit()
 ```
-## Инициализация шардов
+### Инициализация шардов
 ```
 docker compose exec -it shard_1 mongosh --port 27018
 ```
@@ -46,7 +55,7 @@ rs.initiate({
 ```
 exit()
 ```
-## Создаем коллекцию через роутер
+### Создаем коллекцию через роутер
 
 ```
 docker compose exec -it mongos_router_1 mongosh --port 27020
