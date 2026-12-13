@@ -180,9 +180,7 @@ services:
 
   pymongo_api:
     container_name: pymongo_api
-    build: 
-      context: api_app
-      dockerfile: Dockerfile
+    image: kazhem/pymongo_api:1.0.0
     depends_on:
       - mongos_router_1
       - mongos_router_2
@@ -192,7 +190,7 @@ services:
     networks:
       app-network:
     environment:
-      MONGODB_URL: "mongodb://mongos_router_1:27020,mongos_router_2:27021"
+      MONGODB_URL: "mongodb://mongos_router_1:27020"
       MONGODB_DATABASE_NAME: "somedb"
       REDIS_URL: "redis://redis:6379"
 
