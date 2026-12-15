@@ -5,13 +5,14 @@
 Запускаем mongodb и приложение
 
 ```shell
+cd sharding-repl-cache
 docker compose up -d
 ```
 
 Заполняем mongodb данными
 
 ```shell
-./scripts/mongo-init.sh
+bash ./init-repl.sh
 ```
 
 ## Как проверить
@@ -33,3 +34,14 @@ curl --silent http://ifconfig.me
 ## Доступные эндпоинты
 
 Список доступных эндпоинтов, swagger http://<ip виртуальной машины>:8080/docs
+
+## Итоговая схема
+
+![Итоговая схема](schema.png)
+
+Источник: [схема draw.io](schema.drawio)
+
+## Допущения
+
+в docker compose sharding-repl-cache у pymongo_api в MONGODB_URL указан один роутер, так как образ kazhem/pymongo_api:1.0.0, обязательный из условия задачи выдает ошибку 500, если клиент подключен к нескольким mongos. 
+В коммите 8d68949ab6bf9f88cedb067e771a4a7869e88b03 без использования обязательного образа приложение подключено к обоим роутерам со схемы
